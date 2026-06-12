@@ -1,0 +1,814 @@
+Question 1
+
+MySQL [assignment]> CREATE TABLE MEMBERSHIP (
+    ->     Mem_Num INT PRIMARY KEY,
+    ->     Mem_FName VARCHAR(30),
+    ->     Mem_LName VARCHAR(30),
+    ->     Mem_Street VARCHAR(100),
+    ->     Mem_City VARCHAR(50),
+    ->     Mem_State CHAR(2),
+    ->     Mem_Zip CHAR(5),
+    ->     Mem_Balance DECIMAL(6,2)
+    -> );
+Query OK, 0 rows affected (0.042 sec)
+
+MySQL [assignment]> DESCRIBE MEMBERSHIP;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| Mem_Num     | int          | NO   | PRI | NULL    |       |
+| Mem_FName   | varchar(30)  | YES  |     | NULL    |       |
+| Mem_LName   | varchar(30)  | YES  |     | NULL    |       |
+| Mem_Street  | varchar(100) | YES  |     | NULL    |       |
+| Mem_City    | varchar(50)  | YES  |     | NULL    |       |
+| Mem_State   | char(2)      | YES  |     | NULL    |       |
+| Mem_Zip     | char(5)      | YES  |     | NULL    |       |
+| Mem_Balance | decimal(6,2) | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+8 rows in set (0.013 sec)
+
+MySQL [assignment]> CREATE TABLE PRICE (
+    ->     Price_Code INT PRIMARY KEY,
+    ->     Price_Description VARCHAR(30),
+    ->     Price_RentFee DECIMAL(5,2),
+    ->     Price_DailyLateFee DECIMAL(5,2)
+    -> );
+Query OK, 0 rows affected (0.017 sec)
+
+MySQL [assignment]> DESCRIBE PRICE;
++--------------------+--------------+------+-----+---------+-------+
+| Field              | Type         | Null | Key | Default | Extra |
++--------------------+--------------+------+-----+---------+-------+
+| Price_Code         | int          | NO   | PRI | NULL    |       |
+| Price_Description  | varchar(30)  | YES  |     | NULL    |       |
+| Price_RentFee      | decimal(5,2) | YES  |     | NULL    |       |
+| Price_DailyLateFee | decimal(5,2) | YES  |     | NULL    |       |
++--------------------+--------------+------+-----+---------+-------+
+4 rows in set (0.006 sec)
+
+MySQL [assignment]> CREATE TABLE MOVIE (
+    ->     Movie_Num INT PRIMARY KEY,
+    ->     Movie_Title VARCHAR(100),
+    ->     Movie_Year INT,
+    ->     Movie_Cost DECIMAL(6,2),
+    ->     Movie_Genre VARCHAR(20),
+    ->     Price_Code INT,
+    ->     FOREIGN KEY (Price_Code) REFERENCES PRICE(Price_Code)
+    -> );
+Query OK, 0 rows affected (0.029 sec)
+
+MySQL [assignment]> DESCRIBE MOVIE;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| Movie_Num   | int          | NO   | PRI | NULL    |       |
+| Movie_Title | varchar(100) | YES  |     | NULL    |       |
+| Movie_Year  | int          | YES  |     | NULL    |       |
+| Movie_Cost  | decimal(6,2) | YES  |     | NULL    |       |
+| Movie_Genre | varchar(20)  | YES  |     | NULL    |       |
+| Price_Code  | int          | YES  | MUL | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+6 rows in set (0.007 sec)
+
+MySQL [assignment]> CREATE TABLE VIDEO (
+    ->     Vid_Num INT PRIMARY KEY,
+    ->     Vid_InDate DATE,
+    ->     Movie_Num INT,
+    ->     FOREIGN KEY (Movie_Num) REFERENCES MOVIE(Movie_Num)
+    -> );
+Query OK, 0 rows affected (0.032 sec)
+
+MySQL [assignment]> DESCRIBE VIDEO;
++------------+------+------+-----+---------+-------+
+| Field      | Type | Null | Key | Default | Extra |
++------------+------+------+-----+---------+-------+
+| Vid_Num    | int  | NO   | PRI | NULL    |       |
+| Vid_InDate | date | YES  |     | NULL    |       |
+| Movie_Num  | int  | YES  | MUL | NULL    |       |
++------------+------+------+-----+---------+-------+
+3 rows in set (0.003 sec)
+
+MySQL [assignment]> CREATE TABLE RENTAL (
+    ->     Rent_Num INT PRIMARY KEY,
+    ->     Rent_Date DATE,
+    ->     Mem_Num INT,
+    ->     FOREIGN KEY (Mem_Num) REFERENCES MEMBERSHIP(Mem_Num)
+    -> );
+Query OK, 0 rows affected (0.017 sec)
+
+MySQL [assignment]> DESCRIBE RENTAL;
++-----------+------+------+-----+---------+-------+
+| Field     | Type | Null | Key | Default | Extra |
++-----------+------+------+-----+---------+-------+
+| Rent_Num  | int  | NO   | PRI | NULL    |       |
+| Rent_Date | date | YES  |     | NULL    |       |
+| Mem_Num   | int  | YES  | MUL | NULL    |       |
++-----------+------+------+-----+---------+-------+
+3 rows in set (0.003 sec)
+
+MySQL [assignment]> CREATE TABLE DETAILRENTAL (
+    ->     Rent_Num INT,
+    ->     Vid_Num INT,
+    ->     Detail_Fee DECIMAL(5,2),
+    ->     Detail_DueDate DATE,
+    ->     Detail_ReturnDate DATE,
+    ->     Detail_DailyLateFee DECIMAL(5,2),
+    ->     PRIMARY KEY (Rent_Num, Vid_Num),
+    ->     FOREIGN KEY (Rent_Num) REFERENCES RENTAL(Rent_Num),
+    ->     FOREIGN KEY (Vid_Num) REFERENCES VIDEO(Vid_Num)
+    -> );
+Query OK, 0 rows affected (0.038 sec)
+
+MySQL [assignment]> DESCRIBE DETAILRENTAL;
++---------------------+--------------+------+-----+---------+-------+
+| Field               | Type         | Null | Key | Default | Extra |
++---------------------+--------------+------+-----+---------+-------+
+| Rent_Num            | int          | NO   | PRI | NULL    |       |
+| Vid_Num             | int          | NO   | PRI | NULL    |       |
+| Detail_Fee          | decimal(5,2) | YES  |     | NULL    |       |
+| Detail_DueDate      | date         | YES  |     | NULL    |       |
+| Detail_ReturnDate   | date         | YES  |     | NULL    |       |
+| Detail_DailyLateFee | decimal(5,2) | YES  |     | NULL    |       |
++---------------------+--------------+------+-----+---------+-------+
+6 rows in set (0.005 sec)
+
+Question 2
+MySQL [assignment]> INSERT INTO PRICE (Price_Code, Price_Description, Price_RentFee, Price_DailyLateFee)
+    -> VALUES
+    -> (1, 'Standard', 2.00, 1.00),
+    -> (2, 'New Release', 3.50, 3.00),
+    -> (3, 'Discount', 1.50, 1.00),
+    -> (4, 'Weekly Special', 1.00, 0.50);
+
+MySQL [assignment]> SELECT * FROM PRICE;
++------------+-------------------+---------------+--------------------+
+| Price_Code | Price_Description | Price_RentFee | Price_DailyLateFee |
++------------+-------------------+---------------+--------------------+
+|          1 | Standard          |          2.00 |               1.00 |
+|          2 | New Release       |          3.50 |               3.00 |
+|          3 | Discount          |          1.50 |               1.00 |
+|          4 | Weekly Special    |          1.00 |               0.50 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.002 sec)
+
+MySQL [assignment]> INSERT INTO MEMBERSHIP 
+    -> (Mem_Num, Mem_FName, Mem_LName, Mem_Street, Mem_City, Mem_State, Mem_Zip, Mem_Balance)
+    -> VALUES
+    -> (102, 'Tami', 'Dawson', '2632 Takli Circle', 'Norene', 'TN', '37136', 11.00),
+    -> (103, 'Curt', 'Knight', '4025 Cornell Court', 'Flatgap', 'KY', '41219', 6.00),
+    -> (104, 'Jamal', 'Melendez', '788 East 145th Avenue', 'Quebeck', 'TN', '38579', 0.00),
+    -> (105, 'Iva', 'Mcclain', '6045 Musket Ball Circle', 'Summit', 'KY', '42783', 15.00),
+    -> (106, 'Miranda', 'Parks', '4469 Maxwell Place', 'Germantown', 'TN', '38183', 0.00),
+    -> (107, 'Rosario', 'Elliott', '7578 Danner Avenue', 'Columbia', 'TN', '38402', 5.00),
+    -> (108, 'Mattie', 'Guy', '4390 Evergreen Street', 'Lily', 'KY', '40740', 0.00),
+    -> (109, 'Clint', 'Ochoa', '1711 Elm Street', 'Greeneville', 'TN', '37745', 10.00),
+    -> (110, 'Lewis', 'Rosales', '4524 Southwind Circle', 'Counce', 'TN', '38326', 0.00),
+    -> (111, 'Stacy', 'Mann', '2789 East Cook Avenue', 'Murfreesboro', 'TN', '37132', 8.00),
+    -> (112, 'Luis', 'Trujillo', '7267 Melvin Avenue', 'Heiskell', 'TN', '37754', 3.00),
+    -> (113, 'Minnie', 'Gonzales', '6430 Vasili Drive', 'Williston', 'TN', '38076', 0.00);
+Query OK, 12 rows affected (0.007 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+MySQL [assignment]> SELECT * FROM MEMBERSHIP;
++---------+-----------+-----------+-------------------------+--------------+-----------+---------+-------------+
+| Mem_Num | Mem_FName | Mem_LName | Mem_Street              | Mem_City     | Mem_State | Mem_Zip | Mem_Balance |
++---------+-----------+-----------+-------------------------+--------------+-----------+---------+-------------+
+|     102 | Tami      | Dawson    | 2632 Takli Circle       | Norene       | TN        | 37136   |       11.00 |
+|     103 | Curt      | Knight    | 4025 Cornell Court      | Flatgap      | KY        | 41219   |        6.00 |
+|     104 | Jamal     | Melendez  | 788 East 145th Avenue   | Quebeck      | TN        | 38579   |        0.00 |
+|     105 | Iva       | Mcclain   | 6045 Musket Ball Circle | Summit       | KY        | 42783   |       15.00 |
+|     106 | Miranda   | Parks     | 4469 Maxwell Place      | Germantown   | TN        | 38183   |        0.00 |
+|     107 | Rosario   | Elliott   | 7578 Danner Avenue      | Columbia     | TN        | 38402   |        5.00 |
+|     108 | Mattie    | Guy       | 4390 Evergreen Street   | Lily         | KY        | 40740   |        0.00 |
+|     109 | Clint     | Ochoa     | 1711 Elm Street         | Greeneville  | TN        | 37745   |       10.00 |
+|     110 | Lewis     | Rosales   | 4524 Southwind Circle   | Counce       | TN        | 38326   |        0.00 |
+|     111 | Stacy     | Mann      | 2789 East Cook Avenue   | Murfreesboro | TN        | 37132   |        8.00 |
+|     112 | Luis      | Trujillo  | 7267 Melvin Avenue      | Heiskell     | TN        | 37754   |        3.00 |
+|     113 | Minnie    | Gonzales  | 6430 Vasili Drive       | Williston    | TN        | 38076   |        0.00 |
++---------+-----------+-----------+-------------------------+--------------+-----------+---------+-------------+
+12 rows in set (0.001 sec)
+
+MySQL [assignment]> INSERT INTO MOVIE 
+    -> (Movie_Num, Movie_Title, Movie_Year, Movie_Cost, Movie_Genre, Price_Code) 
+    -> VALUES
+    -> (1234, 'The Cesar Family Christmas', 2014, 39.95, 'FAMILY', 2),
+    -> (1235, 'Smokey Mountain Wildlife', 2011, 59.95, 'ACTION', 1),
+    -> (1236, 'Richard Goodhope', 2015, 59.95, 'DRAMA', 2),
+    -> (1237, 'Beatnik Fever', 2014, 29.95, 'COMEDY', 2),
+    -> (1238, 'Constant Companion', 2015, 89.95, 'DRAMA', NULL),
+    -> (1239, 'Where Hope Dies', 2005, 25.49, 'DRAMA', 3),
+    -> (1245, 'Time to Burn', 2012, 45.49, 'ACTION', 1),
+    -> (1246, 'What He Doesn''t Know', 2013, 58.29, 'COMEDY', 1);
+Query OK, 8 rows affected (0.015 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+MySQL [assignment]> SELECT * FROM MOVIE;
++-----------+----------------------------+------------+------------+-------------+------------+
+| Movie_Num | Movie_Title                | Movie_Year | Movie_Cost | Movie_Genre | Price_Code |
++-----------+----------------------------+------------+------------+-------------+------------+
+|      1234 | The Cesar Family Christmas |       2014 |      39.95 | FAMILY      |          2 |
+|      1235 | Smokey Mountain Wildlife   |       2011 |      59.95 | ACTION      |          1 |
+|      1236 | Richard Goodhope           |       2015 |      59.95 | DRAMA       |          2 |
+|      1237 | Beatnik Fever              |       2014 |      29.95 | COMEDY      |          2 |
+|      1238 | Constant Companion         |       2015 |      89.95 | DRAMA       |       NULL |
+|      1239 | Where Hope Dies            |       2005 |      25.49 | DRAMA       |          3 |
+|      1245 | Time to Burn               |       2012 |      45.49 | ACTION      |          1 |
+|      1246 | What He Doesn't Know       |       2013 |      58.29 | COMEDY      |          1 |
++-----------+----------------------------+------------+------------+-------------+------------+
+8 rows in set (0.001 sec)
+
+MySQL [assignment]> INSERT INTO VIDEO (Vid_Num, Vid_InDate, Movie_Num)
+    -> VALUES
+    -> (54321, '2015-06-18', 1234),
+    -> (54324, '2015-06-18', 1234),
+    -> (54325, '2015-06-18', 1234),
+    -> (34341, '2014-01-22', 1235),
+    -> (34342, '2014-01-22', 1235),
+    -> (34366, '2016-03-02', 1236),
+    -> (34367, '2016-03-02', 1236),
+    -> (34368, '2016-03-02', 1236),
+    -> (34369, '2016-03-02', 1236),
+    -> (44392, '2015-10-21', 1237),
+    -> (44397, '2015-10-21', 1237),
+    -> (59237, '2016-02-14', 1237),
+    -> (61388, '2014-01-25', 1239),
+    -> (61353, '2013-01-28', 1245),
+    -> (61354, '2013-01-28', 1245),
+    -> (61367, '2015-07-30', 1246),
+    -> (61369, '2015-07-30', 1246);
+Query OK, 17 rows affected (0.011 sec)
+Records: 17  Duplicates: 0  Warnings: 0
+
+MySQL [assignment]> SELECT * FROM VIDEO;
++---------+------------+-----------+
+| Vid_Num | Vid_InDate | Movie_Num |
++---------+------------+-----------+
+|   34341 | 2014-01-22 |      1235 |
+|   34342 | 2014-01-22 |      1235 |
+|   34366 | 2016-03-02 |      1236 |
+|   34367 | 2016-03-02 |      1236 |
+|   34368 | 2016-03-02 |      1236 |
+|   34369 | 2016-03-02 |      1236 |
+|   44392 | 2015-10-21 |      1237 |
+|   44397 | 2015-10-21 |      1237 |
+|   54321 | 2015-06-18 |      1234 |
+|   54324 | 2015-06-18 |      1234 |
+|   54325 | 2015-06-18 |      1234 |
+|   59237 | 2016-02-14 |      1237 |
+|   61353 | 2013-01-28 |      1245 |
+|   61354 | 2013-01-28 |      1245 |
+|   61367 | 2015-07-30 |      1246 |
+|   61369 | 2015-07-30 |      1246 |
+|   61388 | 2014-01-25 |      1239 |
++---------+------------+-----------+
+17 rows in set (0.001 sec)
+
+MySQL [assignment]> INSERT INTO RENTAL (Rent_Num, Rent_Date, Mem_Num)
+    -> VALUES
+    -> (1001, '2016-03-01', 103),
+    -> (1002, '2016-03-01', 105),
+    -> (1003, '2016-03-02', 102),
+    -> (1004, '2016-03-02', 110),
+    -> (1005, '2016-03-02', 111),
+    -> (1006, '2016-03-02', 107),
+    -> (1007, '2016-03-02', 104),
+    -> (1008, '2016-03-03', 105),
+    -> (1009, '2016-03-03', 111);
+Query OK, 9 rows affected (0.020 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+MySQL [assignment]> SELECT * FROM RENTAL;
++----------+------------+---------+
+| Rent_Num | Rent_Date  | Mem_Num |
++----------+------------+---------+
+|     1001 | 2016-03-01 |     103 |
+|     1002 | 2016-03-01 |     105 |
+|     1003 | 2016-03-02 |     102 |
+|     1004 | 2016-03-02 |     110 |
+|     1005 | 2016-03-02 |     111 |
+|     1006 | 2016-03-02 |     107 |
+|     1007 | 2016-03-02 |     104 |
+|     1008 | 2016-03-03 |     105 |
+|     1009 | 2016-03-03 |     111 |
++----------+------------+---------+
+9 rows in set (0.000 sec)
+
+MySQL [assignment]> INSERT INTO DETAILRENTAL 
+    -> (Rent_Num, Vid_Num, Detail_Fee, Detail_DueDate, Detail_ReturnDate, Detail_DailyLateFee)
+    -> VALUES
+    -> (1001, 34342, 2.00, '2016-03-04', '2016-03-02', NULL),
+    -> (1001, 61353, 2.00, '2016-03-04', '2016-03-03', 1.00),
+    -> (1002, 59237, 3.50, '2016-03-04', '2016-03-04', 3.00),
+    -> (1003, 54325, 3.50, '2016-03-04', '2016-03-09', 3.00),
+    -> (1003, 61369, 2.00, '2016-03-06', '2016-03-09', 1.00),
+    -> (1003, 61388, 0.00, '2016-03-06', '2016-03-09', 1.00),
+    -> (1004, 44392, 3.50, '2016-03-05', '2016-03-07', 3.00),
+    -> (1004, 34367, 3.50, '2016-03-05', '2016-03-07', 3.00),
+    -> (1004, 34341, 2.00, '2016-03-07', '2016-03-07', 1.00),
+    -> (1005, 34342, 2.00, '2016-03-07', '2016-03-05', 1.00),
+    -> (1005, 44397, 3.50, '2016-03-05', '2016-03-05', 3.00),
+    -> (1006, 34366, 3.50, '2016-03-05', '2016-03-04', 3.00),
+    -> (1006, 61367, 2.00, '2016-03-07', NULL, 1.00),
+    -> (1007, 34368, 3.50, '2016-03-05', NULL, 3.00),
+    -> (1008, 34369, 3.50, '2016-03-05', '2016-03-05', 3.00),
+    -> (1009, 54324, 3.50, '2016-03-05', NULL, 3.00),
+    -> (1001, 34366, 3.50, '2016-03-04', '2016-03-02', 3.00);
+Query OK, 17 rows affected (0.006 sec)
+Records: 17  Duplicates: 0  Warnings: 0
+
+MySQL [assignment]> SELECT * FROM DETAILRENTAL;
++----------+---------+------------+----------------+-------------------+---------------------+
+| Rent_Num | Vid_Num | Detail_Fee | Detail_DueDate | Detail_ReturnDate | Detail_DailyLateFee |
++----------+---------+------------+----------------+-------------------+---------------------+
+|     1001 |   34342 |       2.00 | 2016-03-04     | 2016-03-02        |                NULL |
+|     1001 |   34366 |       3.50 | 2016-03-04     | 2016-03-02        |                3.00 |
+|     1001 |   61353 |       2.00 | 2016-03-04     | 2016-03-03        |                1.00 |
+|     1002 |   59237 |       3.50 | 2016-03-04     | 2016-03-04        |                3.00 |
+|     1003 |   54325 |       3.50 | 2016-03-04     | 2016-03-09        |                3.00 |
+|     1003 |   61369 |       2.00 | 2016-03-06     | 2016-03-09        |                1.00 |
+|     1003 |   61388 |       0.00 | 2016-03-06     | 2016-03-09        |                1.00 |
+|     1004 |   34341 |       2.00 | 2016-03-07     | 2016-03-07        |                1.00 |
+|     1004 |   34367 |       3.50 | 2016-03-05     | 2016-03-07        |                3.00 |
+|     1004 |   44392 |       3.50 | 2016-03-05     | 2016-03-07        |                3.00 |
+|     1005 |   34342 |       2.00 | 2016-03-07     | 2016-03-05        |                1.00 |
+|     1005 |   44397 |       3.50 | 2016-03-05     | 2016-03-05        |                3.00 |
+|     1006 |   34366 |       3.50 | 2016-03-05     | 2016-03-04        |                3.00 |
+|     1006 |   61367 |       2.00 | 2016-03-07     | NULL              |                1.00 |
+|     1007 |   34368 |       3.50 | 2016-03-05     | NULL              |                3.00 |
+|     1008 |   34369 |       3.50 | 2016-03-05     | 2016-03-05        |                3.00 |
+|     1009 |   54324 |       3.50 | 2016-03-05     | NULL              |                3.00 |
++----------+---------+------------+----------------+-------------------+---------------------+
+17 rows in set (0.001 sec)
+
+Question 3
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Movie_Year
+    -> FROM MOVIE
+    -> WHERE Movie_Num = 1245;
++-----------+--------------+------------+
+| Movie_Num | Movie_Title  | Movie_Year |
++-----------+--------------+------------+
+|      1245 | Time to Burn |       2012 |
++-----------+--------------+------------+
+1 row in set (0.007 sec)
+
+MySQL [assignment]> UPDATE MOVIE
+    -> SET Movie_Year = 2010
+    -> WHERE Movie_Num = 1245;
+Query OK, 1 row affected (0.008 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Movie_Year
+    -> FROM MOVIE
+    -> WHERE Movie_Num = 1245;
++-----------+--------------+------------+
+| Movie_Num | Movie_Title  | Movie_Year |
++-----------+--------------+------------+
+|      1245 | Time to Burn |       2010 |
++-----------+--------------+------------+
+1 row in set (0.001 sec)
+
+Question 4
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Movie_Genre, Price_Code
+    -> FROM MOVIE
+    -> WHERE Movie_Genre = 'ACTION';
++-----------+--------------------------+-------------+------------+
+| Movie_Num | Movie_Title              | Movie_Genre | Price_Code |
++-----------+--------------------------+-------------+------------+
+|      1235 | Smokey Mountain Wildlife | ACTION      |          1 |
+|      1245 | Time to Burn             | ACTION      |          1 |
++-----------+--------------------------+-------------+------------+
+2 rows in set (0.002 sec)
+
+
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Movie_Genre, Price_Code
+    -> FROM MOVIE
+    -> WHERE Movie_Genre = 'ACTION';
++-----------+--------------------------+-------------+------------+
+| Movie_Num | Movie_Title              | Movie_Genre | Price_Code |
++-----------+--------------------------+-------------+------------+
+|      1235 | Smokey Mountain Wildlife | ACTION      |          3 |
+|      1245 | Time to Burn             | ACTION      |          3 |
++-----------+--------------------------+-------------+------------+
+2 rows in set (0.001 sec)
+
+Question 5
+BEFORE
+MySQL [assignment]> SELECT Price_Code, Price_Description, Price_RentFee, Price_DailyLateFee
+    -> FROM PRICE;
++------------+-------------------+---------------+--------------------+
+| Price_Code | Price_Description | Price_RentFee | Price_DailyLateFee |
++------------+-------------------+---------------+--------------------+
+|          1 | Standard          |          2.00 |               1.00 |
+|          2 | New Release       |          3.50 |               3.00 |
+|          3 | Discount          |          1.50 |               1.00 |
+|          4 | Weekly Special    |          1.00 |               0.50 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.002 sec)
+
+AFTER
++------------+-------------------+---------------+--------------------+
+| Price_Code | Price_Description | Price_RentFee | Price_DailyLateFee |
++------------+-------------------+---------------+--------------------+
+|          1 | Standard          |          2.50 |               1.00 |
+|          2 | New Release       |          4.00 |               3.00 |
+|          3 | Discount          |          2.00 |               1.00 |
+|          4 | Weekly Special    |          1.50 |               0.50 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.001 sec)
+
+QUESTION 6
+
+
++----------------------------+------------+-------------+
+| Movie_Title                | Movie_Year | Movie_Genre |
++----------------------------+------------+-------------+
+| The Cesar Family Christmas |       2014 | FAMILY      |
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Richard Goodhope           |       2015 | DRAMA       |
+| Beatnik Fever              |       2014 | COMEDY      |
+| Constant Companion         |       2015 | DRAMA       |
+| Where Hope Dies            |       2005 | DRAMA       |
+| Time to Burn               |       2010 | ACTION      |
+| What He Doesn't Know       |       2013 | COMEDY      |
++----------------------------+------------+-------------+
+8 rows in set (0.002 sec)
+
+QUESTION 7
+MySQL [assignment]> SELECT Movie_Year, Movie_Title, Movie_Cost
+    -> FROM MOVIE
+    -> ORDER BY Movie_Year DESC;
+
++------------+----------------------------+------------+
+| Movie_Year | Movie_Title                | Movie_Cost |
++------------+----------------------------+------------+
+|       2015 | Richard Goodhope           |      59.95 |
+|       2015 | Constant Companion         |      89.95 |
+|       2014 | The Cesar Family Christmas |      39.95 |
+|       2014 | Beatnik Fever              |      29.95 |
+|       2013 | What He Doesn't Know       |      58.29 |
+|       2011 | Smokey Mountain Wildlife   |      59.95 |
+|       2010 | Time to Burn               |      45.49 |
+|       2005 | Where Hope Dies            |      25.49 |
++------------+----------------------------+------------+
+8 rows in set (0.003 sec)
+
+QUESTION 8
+MySQL [assignment]> SELECT Movie_Title, Movie_Year, Movie_Genre
+    -> FROM MOVIE
+    -> ORDER BY Movie_Genre ASC, Movie_Year DESC;
+
++----------------------------+------------+-------------+
+| Movie_Title                | Movie_Year | Movie_Genre |
++----------------------------+------------+-------------+
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Time to Burn               |       2010 | ACTION      |
+| Beatnik Fever              |       2014 | COMEDY      |
+| What He Doesn't Know       |       2013 | COMEDY      |
+| Richard Goodhope           |       2015 | DRAMA       |
+| Constant Companion         |       2015 | DRAMA       |
+| Where Hope Dies            |       2005 | DRAMA       |
+| The Cesar Family Christmas |       2014 | FAMILY      |
++----------------------------+------------+-------------+
+8 rows in set (0.004 sec)
+
+QUESTION 9 
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Price_Code
+    -> FROM MOVIE
+    -> WHERE Movie_Title LIKE 'R%';
++-----------+------------------+------------+
+| Movie_Num | Movie_Title      | Price_Code |
++-----------+------------------+------------+
+|      1236 | Richard Goodhope |          2 |
++-----------+------------------+------------+
+1 row in set (0.005 sec)
+
+QUESTION 10
+MySQL [assignment]> SELECT Movie_Title, Movie_Year, Movie_Cost
+    -> FROM MOVIE
+    -> WHERE Movie_Title LIKE '%hope%'
+    -> ORDER BY Movie_Title ASC;
+
++------------------+------------+------------+
+| Movie_Title      | Movie_Year | Movie_Cost |
++------------------+------------+------------+
+| Richard Goodhope |       2015 |      59.95 |
+| Where Hope Dies  |       2005 |      25.49 |
++------------------+------------+------------+
+2 rows in set (0.002 sec)
+
+QUESTION 11
+MySQL [assignment]> SELECT Movie_Title, Movie_Year, Movie_Genre
+    -> FROM MOVIE
+    -> WHERE Movie_Genre = 'ACTION';
+
++--------------------------+------------+-------------+
+| Movie_Title              | Movie_Year | Movie_Genre |
++--------------------------+------------+-------------+
+| Smokey Mountain Wildlife |       2011 | ACTION      |
+| Time to Burn             |       2010 | ACTION      |
++--------------------------+------------+-------------+
+2 rows in set (0.008 sec)
+
+QUESTION 12
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Movie_Cost
+    -> FROM MOVIE
+    -> WHERE Movie_Cost > 40;
+
++-----------+--------------------------+------------+
+| Movie_Num | Movie_Title              | Movie_Cost |
++-----------+--------------------------+------------+
+|      1235 | Smokey Mountain Wildlife |      59.95 |
+|      1236 | Richard Goodhope         |      59.95 |
+|      1238 | Constant Companion       |      89.95 |
+|      1245 | Time to Burn             |      45.49 |
+|      1246 | What He Doesn't Know     |      58.29 |
++-----------+--------------------------+------------+
+5 rows in set (0.005 sec)
+
+QUESTION 13
+MySQL [assignment]> SELECT Movie_Num, Movie_Title, Movie_Cost, Movie_Genre
+    -> FROM MOVIE
+    -> WHERE (Movie_Genre = 'ACTION' OR Movie_Genre = 'COMEDY')
+    ->   AND Movie_Cost < 50
+    -> ORDER BY Movie_Genre ASC;
+
++-----------+---------------+------------+-------------+
+| Movie_Num | Movie_Title   | Movie_Cost | Movie_Genre |
++-----------+---------------+------------+-------------+
+|      1245 | Time to Burn  |      45.49 | ACTION      |
+|      1237 | Beatnik Fever |      29.95 | COMEDY      |
++-----------+---------------+------------+-------------+
+2 rows in set (0.005 sec)
+
+QUESTION 14
+MySQL [assignment]> SELECT Mem_Num, Mem_FName, Mem_LName, Mem_Street, Mem_State, Mem_Balance
+    -> FROM MEMBERSHIP
+    -> WHERE Mem_State = 'TN'
+    ->   AND Mem_Balance < 5
+    ->   AND Mem_Street LIKE '%Avenue';
+
++---------+-----------+-----------+-----------------------+-----------+-------------+
+| Mem_Num | Mem_FName | Mem_LName | Mem_Street            | Mem_State | Mem_Balance |
++---------+-----------+-----------+-----------------------+-----------+-------------+
+|     104 | Jamal     | Melendez  | 788 East 145th Avenue | TN        |        0.00 |
+|     112 | Luis      | Trujillo  | 7267 Melvin Avenue    | TN        |        3.00 |
++---------+-----------+-----------+-----------------------+-----------+-------------+
+2 rows in set (0.001 sec)
+
+QUESTION 15
+MySQL [assignment]> SELECT Movie_Genre, COUNT(*) AS Number_Of_Movies
+    -> FROM MOVIE
+    -> GROUP BY Movie_Genre;
++-------------+------------------+
+| Movie_Genre | Number_Of_Movies |
++-------------+------------------+
+| FAMILY      |                1 |
+| ACTION      |                2 |
+| DRAMA       |                3 |
+| COMEDY      |                2 |
++-------------+------------------+
+4 rows in set (0.008 sec)
+
+QUESTION 16
+MySQL [assignment]> SELECT AVG(Movie_Cost) AS Average_Movie_Cost
+    -> FROM MOVIE;
++--------------------+
+| Average_Movie_Cost |
++--------------------+
+|          51.127500 |
++--------------------+
+1 row in set (0.004 sec)
+
+QUESTION 17
+MySQL [assignment]> SELECT Movie_Genre, AVG(Movie_Cost) AS Average_Movie_Cost
+    -> FROM MOVIE
+    -> GROUP BY Movie_Genre;
++-------------+--------------------+
+| Movie_Genre | Average_Movie_Cost |
++-------------+--------------------+
+| FAMILY      |          39.950000 |
+| ACTION      |          52.720000 |
+| DRAMA       |          58.463333 |
+| COMEDY      |          44.120000 |
++-------------+--------------------+
+4 rows in set (0.004 sec)
+
+QUESTION 18
+MySQL [assignment]> SELECT MOVIE.Movie_Title, MOVIE.Movie_Genre, PRICE.Price_Description, PRICE.Price_RentFee
+    -> FROM MOVIE
+    -> JOIN PRICE
+    -> ON MOVIE.Price_Code = PRICE.Price_Code;
++----------------------------+-------------+-------------------+---------------+
+| Movie_Title                | Movie_Genre | Price_Description | Price_RentFee |
++----------------------------+-------------+-------------------+---------------+
+| What He Doesn't Know       | COMEDY      | Standard          |          2.50 |
+| The Cesar Family Christmas | FAMILY      | New Release       |          4.00 |
+| Richard Goodhope           | DRAMA       | New Release       |          4.00 |
+| Beatnik Fever              | COMEDY      | New Release       |          4.00 |
+| Smokey Mountain Wildlife   | ACTION      | Discount          |          2.00 |
+| Where Hope Dies            | DRAMA       | Discount          |          2.00 |
+| Time to Burn               | ACTION      | Discount          |          2.00 |
++----------------------------+-------------+-------------------+---------------+
+7 rows in set (0.004 sec)
+
+QUESTION 19
+MySQL [assignment]> SELECT m.Movie_Genre, AVG(p.Price_RentFee) AS Average_Rental_Fee
+    -> FROM MOVIE m
+    -> JOIN PRICE p
+    -> ON m.Price_Code = p.Price_Code
+    -> GROUP BY m.Movie_Genre;
++-------------+--------------------+
+| Movie_Genre | Average_Rental_Fee |
++-------------+--------------------+
+| COMEDY      |           3.250000 |
+| FAMILY      |           4.000000 |
+| DRAMA       |           3.000000 |
+| ACTION      |           2.000000 |
++-------------+--------------------+
+4 rows in set (0.002 sec)
+
+QUESTION 20
+MySQL [assignment]> SELECT m.Movie_Title,
+    ->        m.Movie_Cost / p.Price_RentFee AS Breakeven_Rentals
+    -> FROM MOVIE m
+    -> JOIN PRICE p
+    -> ON m.Price_Code = p.Price_Code;
++----------------------------+-------------------+
+| Movie_Title                | Breakeven_Rentals |
++----------------------------+-------------------+
+| What He Doesn't Know       |         23.316000 |
+| The Cesar Family Christmas |          9.987500 |
+| Richard Goodhope           |         14.987500 |
+| Beatnik Fever              |          7.487500 |
+| Smokey Mountain Wildlife   |         29.975000 |
+| Where Hope Dies            |         12.745000 |
+| Time to Burn               |         22.745000 |
++----------------------------+-------------------+
+7 rows in set (0.006 sec)
+
+QUESTION 21
+MySQL [assignment]> SELECT m.Movie_Title, m.Movie_Year
+    -> FROM MOVIE m
+    -> JOIN PRICE p
+    -> ON m.Price_Code = p.Price_Code;
++----------------------------+------------+
+| Movie_Title                | Movie_Year |
++----------------------------+------------+
+| What He Doesn't Know       |       2013 |
+| The Cesar Family Christmas |       2014 |
+| Richard Goodhope           |       2015 |
+| Beatnik Fever              |       2014 |
+| Smokey Mountain Wildlife   |       2011 |
+| Where Hope Dies            |       2005 |
+| Time to Burn               |       2010 |
++----------------------------+------------+
+7 rows in set (0.001 sec)
+
+QUESTION 22
+MySQL [assignment]> SELECT Movie_Title, Movie_Genre, Movie_Cost
+    -> FROM MOVIE
+    -> WHERE Movie_Cost BETWEEN 44.99 AND 49.99;
++--------------+-------------+------------+
+| Movie_Title  | Movie_Genre | Movie_Cost |
++--------------+-------------+------------+
+| Time to Burn | ACTION      |      45.49 |
++--------------+-------------+------------+
+1 row in set (0.005 sec)
+
+QUESTION 23
+MySQL [assignment]> SELECT m.Movie_Title, p.Price_Description, p.Price_RentFee
+    -> FROM MOVIE m
+    -> JOIN PRICE p
+    -> ON m.Price_Code = p.Price_Code
+    -> WHERE m.Movie_Genre IN ('FAMILY', 'COMEDY', 'DRAMA');
++----------------------------+-------------------+---------------+
+| Movie_Title                | Price_Description | Price_RentFee |
++----------------------------+-------------------+---------------+
+| What He Doesn't Know       | Standard          |          2.50 |
+| The Cesar Family Christmas | New Release       |          4.00 |
+| Richard Goodhope           | New Release       |          4.00 |
+| Beatnik Fever              | New Release       |          4.00 |
+| Where Hope Dies            | Discount          |          2.00 |
++----------------------------+-------------------+---------------+
+5 rows in set (0.006 sec
+
+QUESTION 24
+MySQL [assignment]> SELECT DISTINCT m.Mem_Num, m.Mem_FName, m.Mem_LName, m.Mem_Balance
+    -> FROM MEMBERSHIP m
+    -> JOIN RENTAL r
+    -> ON m.Mem_Num = r.Mem_Num;
++---------+-----------+-----------+-------------+
+| Mem_Num | Mem_FName | Mem_LName | Mem_Balance |
++---------+-----------+-----------+-------------+
+|     102 | Tami      | Dawson    |       11.00 |
+|     103 | Curt      | Knight    |        6.00 |
+|     104 | Jamal     | Melendez  |        0.00 |
+|     105 | Iva       | Mcclain   |       15.00 |
+|     107 | Rosario   | Elliott   |        5.00 |
+|     110 | Lewis     | Rosales   |        0.00 |
+|     111 | Stacy     | Mann      |        8.00 |
++---------+-----------+------
+
+QUESTION 25
+MySQL [assignment]> SELECT MIN(Mem_Balance) AS Minimum_Balance,
+    ->        MAX(Mem_Balance) AS Maximum_Balance,
+    ->        AVG(Mem_Balance) AS Average_Balance
+    -> FROM (
+    ->     SELECT DISTINCT m.Mem_Num, m.Mem_Balance
+    ->     FROM MEMBERSHIP m
+    ->     JOIN RENTAL r
+    ->     ON m.Mem_Num = r.Mem_Num
+    -> ) AS Members_With_Rentals;
++-----------------+-----------------+-----------------+
+| Minimum_Balance | Maximum_Balance | Average_Balance |
++-----------------+-----------------+-----------------+
+|            0.00 |           15.00 |        6.428571 |
++-----------------+-----------------+-----------------+
+1 row in set (0.013 sec)
+
+QUESTION 26
+MySQL [assignment]> SELECT r.Rent_Num,
+    ->        r.Rent_Date,
+    ->        dr.Vid_Num,
+    ->        m.Movie_Title,
+    ->        dr.Detail_DueDate,
+    ->        dr.Detail_ReturnDate
+    -> FROM RENTAL r
+    -> JOIN DETAILRENTAL dr
+    -> ON r.Rent_Num = dr.Rent_Num
+    -> JOIN VIDEO v
+    -> ON dr.Vid_Num = v.Vid_Num
+    -> JOIN MOVIE m
+    -> ON v.Movie_Num = m.Movie_Num
+    -> WHERE dr.Detail_ReturnDate > dr.Detail_DueDate
+    -> ORDER BY r.Rent_Num, m.Movie_Title;
++----------+------------+---------+----------------------------+----------------+-------------------+
+| Rent_Num | Rent_Date  | Vid_Num | Movie_Title                | Detail_DueDate | Detail_ReturnDate |
++----------+------------+---------+----------------------------+----------------+-------------------+
+|     1003 | 2016-03-02 |   54325 | The Cesar Family Christmas | 2016-03-04     | 2016-03-09        |
+|     1003 | 2016-03-02 |   61369 | What He Doesn't Know       | 2016-03-06     | 2016-03-09        |
+|     1003 | 2016-03-02 |   61388 | Where Hope Dies            | 2016-03-06     | 2016-03-09        |
+|     1004 | 2016-03-02 |   44392 | Beatnik Fever              | 2016-03-05     | 2016-03-07        |
+|     1004 | 2016-03-02 |   34367 | Richard Goodhope           | 2016-03-05     | 2016-03-07        |
++----------+------------+---------+----------------------------+----------------+-------------------+
+5 rows in set (0.007 sec)
+
+QUESTION 27
+MySQL [assignment]> SELECT r.Rent_Num,
+    ->        r.Rent_Date,
+    ->        m.Movie_Title,
+    ->        dr.Detail_Fee
+    -> FROM RENTAL r
+    -> JOIN DETAILRENTAL dr
+    -> ON r.Rent_Num = dr.Rent_Num
+    -> JOIN VIDEO v
+    -> ON dr.Vid_Num = v.Vid_Num
+    -> JOIN MOVIE m
+    -> ON v.Movie_Num = m.Movie_Num
+    -> WHERE dr.Detail_ReturnDate <= dr.Detail_DueDate;
++----------+------------+--------------------------+------------+
+| Rent_Num | Rent_Date  | Movie_Title              | Detail_Fee |
++----------+------------+--------------------------+------------+
+|     1001 | 2016-03-01 | Smokey Mountain Wildlife |       2.00 |
+|     1001 | 2016-03-01 | Richard Goodhope         |       3.50 |
+|     1001 | 2016-03-01 | Time to Burn             |       2.00 |
+|     1002 | 2016-03-01 | Beatnik Fever            |       3.50 |
+|     1004 | 2016-03-02 | Smokey Mountain Wildlife |       2.00 |
+|     1005 | 2016-03-02 | Smokey Mountain Wildlife |       2.00 |
+|     1005 | 2016-03-02 | Beatnik Fever            |       3.50 |
+|     1006 | 2016-03-02 | Richard Goodhope         |       3.50 |
+|     1008 | 2016-03-03 | Richard Goodhope         |       3.50 |
++----------+------------+--------------------------+------------+
+9 rows in set (0.001 sec)
+
+Question 28
+MySQL [assignment]> SELECT m.Movie_Num,
+    ->        m.Movie_Genre,
+    ->        ROUND(g.Avg_Genre_Cost, 2) AS Avg_Genre_Cost,
+    ->        m.Movie_Cost,
+    ->        ROUND(((m.Movie_Cost - g.Avg_Genre_Cost) / g.Avg_Genre_Cost) * 100, 2) AS Percent_Difference
+    -> FROM MOVIE m
+    -> JOIN (
+    ->     SELECT Movie_Genre, AVG(Movie_Cost) AS Avg_Genre_Cost
+    ->     FROM MOVIE
+    ->     GROUP BY Movie_Genre
+    -> ) g
+    -> ON m.Movie_Genre = g.Movie_Genre;
++-----------+-------------+----------------+------------+--------------------+
+| Movie_Num | Movie_Genre | Avg_Genre_Cost | Movie_Cost | Percent_Difference |
++-----------+-------------+----------------+------------+--------------------+
+|      1234 | FAMILY      |          39.95 |      39.95 |               0.00 |
+|      1235 | ACTION      |          52.72 |      59.95 |              13.71 |
+|      1236 | DRAMA       |          58.46 |      59.95 |               2.54 |
+|      1237 | COMEDY      |          44.12 |      29.95 |             -32.12 |
+|      1238 | DRAMA       |          58.46 |      89.95 |              53.86 |
+|      1239 | DRAMA       |          58.46 |      25.49 |             -56.40 |
+|      1245 | ACTION      |          52.72 |      45.49 |             -13.71 |
+|      1246 | COMEDY      |          44.12 |      58.29 |              32.12 |
++-----------+-------------+----------------+------------+--------------------+
+8 rows in set (0.012 sec)
+
+
+
+
+
